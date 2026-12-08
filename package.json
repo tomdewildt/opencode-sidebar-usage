@@ -31,19 +31,22 @@
   },
   "scripts": {
     "build": "bun run build.ts",
-    "lint": "oxlint build.ts src/ test/",
-    "format": "oxfmt --check build.ts src/ test/",
+    "lint": "oxlint .",
+    "format": "oxfmt --check build.ts oxfmt.config.ts oxlint.config.ts src/ test/",
     "types": "tsc --noEmit",
     "test": "bun test"
   },
   "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
     "@opencode/plugin": "^2.0.27",
+    "@opencode/theme": "2.0.27",
     "@opentui/core": "^0.6.2",
     "@opentui/solid": "^0.6.2",
     "@types/bun": "^1.4.3",
     "oxfmt": "^0.73.0",
-    "oxlint": "^1.88.0",
+    "oxlint": "^1.94.0",
     "solid-js": "^1.9.17",
+    "tsrs": "^7.1.0-beta.tsrs3",
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
