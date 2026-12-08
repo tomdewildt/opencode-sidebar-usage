@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/actions/workflow/status/tomdewildt/opencode-sidebar-usage/cd.yml?label=release)](https://github.com/tomdewildt/opencode-sidebar-usage/actions/workflows/cd.yml)
 [![License](https://img.shields.io/github/license/tomdewildt/opencode-sidebar-usage)](https://github.com/tomdewildt/opencode-sidebar-usage/blob/master/LICENSE)
 
-Plugin for [OpenCode](https://opencode.ai/) that shows the 5 hour, weekly and monthly usage limits of your [Claude](https://claude.ai/), [ChatGPT](https://chatgpt.com/) and [GitHub Copilot](https://github.com/features/copilot) subscriptions in the sidebar.
+Plugin for [OpenCode](https://opencode.ai/) v2 that shows the 5 hour, weekly and monthly usage limits of your [Claude](https://claude.ai/), [ChatGPT](https://chatgpt.com/) and [GitHub Copilot](https://github.com/features/copilot) subscriptions in the sidebar.
 
 # How To Run
 
@@ -31,6 +31,33 @@ Add the plugin to `~/.config/opencode/opencode.json`:
   "plugins": ["@tomdewildt/opencode-sidebar-usage"]
 }
 ```
+
+### Configuration
+
+Options go in the plugin entry.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "@tomdewildt/opencode-sidebar-usage",
+      "options": {
+        "providers": {
+          "copilot": { "disabled": true }
+        }
+      }
+    }
+  ]
+}
+```
+
+| Option                         | Default | Description                                                           |
+| ------------------------------ | ------- | --------------------------------------------------------------------- |
+| `enabled`                      | `true`  | Set to `false` to turn the plugin off and hide the sidebar section    |
+| `providers.anthropic.disabled` | `false` | Stop asking Anthropic for its usage and hide it from the sidebar      |
+| `providers.copilot.disabled`   | `false` | Stop asking GitHub Copilot for its usage and hide it from the sidebar |
+| `providers.openai.disabled`    | `false` | Stop asking OpenAI for its usage and hide it from the sidebar         |
 
 # References
 
